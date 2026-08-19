@@ -1,0 +1,263 @@
+<!DOCTYPE html><html lang="th" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>ตรวจสอบสิทธิสวัสดิการของคุณ - SittiCheck</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#253144",
+                        "secondary-container": "#de2d29",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#ba0a13",
+                        "primary": "#021541",
+                        "on-secondary-container": "#fffbff",
+                        "background": "#f9f9ff",
+                        "on-surface": "#0f1c2e",
+                        "inverse-primary": "#b5c5f9",
+                        "on-surface-variant": "#45464f",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#919497",
+                        "surface-container-low": "#f0f3ff",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#354572",
+                        "surface-container-high": "#dee8ff",
+                        "tertiary-fixed": "#e0e3e6",
+                        "surface-container": "#e7eeff",
+                        "on-error": "#ffffff",
+                        "tertiary": "#15191b",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#051944",
+                        "on-secondary-fixed": "#410002",
+                        "on-background": "#0f1c2e",
+                        "primary-fixed-dim": "#b5c5f9",
+                        "surface-dim": "#cedaf4",
+                        "secondary-fixed": "#ffdad5",
+                        "tertiary-fixed-dim": "#c4c7ca",
+                        "surface-bright": "#f9f9ff",
+                        "on-tertiary-fixed": "#191c1e",
+                        "inverse-on-surface": "#ebf1ff",
+                        "outline-variant": "#c5c6d0",
+                        "on-secondary-fixed-variant": "#930009",
+                        "surface-variant": "#d7e3fc",
+                        "on-primary": "#ffffff",
+                        "surface": "#f9f9ff",
+                        "outline": "#757680",
+                        "surface-container-highest": "#d7e3fc",
+                        "on-tertiary-fixed-variant": "#44474a",
+                        "primary-fixed": "#dae1ff",
+                        "primary-container": "#1a2b56",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#8393c5",
+                        "secondary-fixed-dim": "#ffb4ab",
+                        "tertiary-container": "#2a2d30",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#4d5d8b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "margin-desktop": "40px",
+                        "container-max": "1200px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Be Vietnam Pro", "sans-serif"],
+                        "headline-lg": ["Be Vietnam Pro", "sans-serif"],
+                        "label-md": ["Be Vietnam Pro", "sans-serif"],
+                        "body-lg": ["Be Vietnam Pro", "sans-serif"],
+                        "label-lg": ["Be Vietnam Pro", "sans-serif"],
+                        "headline-lg-mobile": ["Be Vietnam Pro", "sans-serif"],
+                        "headline-xl": ["Be Vietnam Pro", "sans-serif"],
+                        "headline-md": ["Be Vietnam Pro", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "headline-xl": ["40px", {"lineHeight": "52px", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Be Vietnam Pro', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container font-headline-md text-headline-md-mobile docked full-width top-0 sticky z-50 shadow-md flex justify-between items-center w-full px-margin-mobile h-16 transition-colors">
+<div class="flex items-center gap-2 hover:bg-primary-fixed-dim/10 p-2 rounded cursor-pointer transition-colors opacity-80 hover:opacity-100">
+<span class="material-symbols-outlined">account_balance</span>
+<span class="font-bold text-on-primary font-headline-md text-headline-md-mobile">SittiCheck</span>
+</div>
+<button class="hover:bg-primary-fixed-dim/10 p-2 rounded transition-colors text-on-primary-container opacity-80 hover:opacity-100">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="flex-grow flex flex-col items-center w-full pb-32">
+<!-- Hero Section -->
+<section class="w-full bg-surface-container-low py-12 px-margin-mobile flex flex-col items-center text-center">
+<div class="max-w-3xl flex flex-col items-center gap-stack-md">
+<span class="material-symbols-outlined text-5xl text-primary mb-2" style="font-variation-settings: 'FILL' 1;">shield_person</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-xl md:text-headline-xl text-primary">ตรวจสอบสิทธิสวัสดิการของคุณ</h1>
+<p class="font-body-md text-body-md md:font-body-lg md:text-body-lg text-on-surface-variant max-w-2xl mt-stack-sm mb-stack-lg">
+                    บริการตรวจสอบข้อมูลสิทธิสวัสดิการภาครัฐ สะดวก รวดเร็ว และปลอดภัย เพื่อให้คุณได้รับสิทธิประโยชน์อย่างครบถ้วน
+                </p>
+<a href="3.html" class="bg-secondary text-on-secondary font-label-lg text-label-lg px-8 py-4 rounded-xl shadow-md hover:bg-secondary-container transition-colors flex items-center gap-2 active:scale-95 duration-10 w-full md:w-auto justify-center no-underline">
+    เริ่มตรวจสอบสิทธิ <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+
+</div>
+</section>
+<!-- Image Banner -->
+<div class="w-full max-w-container-max px-margin-mobile md:px-margin-desktop my-stack-lg">
+<div class="w-full h-48 md:h-64 rounded-xl shadow-md overflow-hidden relative border border-outline-variant">
+<div class="bg-cover bg-center w-full h-full" data-alt="A highly detailed, professional composition showing a modern smartphone displaying a clear, easy-to-read government portal interface, lying on a clean white desk next to a cup of coffee and official documents. The lighting is bright and even, indicating a professional daytime setting. The color palette emphasizes clean whites, subtle greys, and deep navy accents to convey a sense of institutional trust, clarity, and modern administrative efficiency. The mood is calm and helpful." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCIyG4-4n9E0_gGaTjxo1y8mjvH1Ok3L0yQ8VcKxxZabsAgL-HWsSzukpHDfzsV-RCq4eYG0bpgTt3cYysoLy-eZ3uYu-cfbjnquUbdtzBtW8yYy8s-F-azyug3yVHGF6pY32sd83knC6LQu3nfrqzC5l4CxXQawQsXGyjk7nPllZUMg0JA4Jl6cL7swm2dJP3C3fIICEsRD20dxWKTJT1QIQNQRGpw_iQzcMc1CZSliWk74BAjVvihIw')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent flex items-end p-4">
+<p class="text-on-primary font-label-lg text-label-lg">ข้อมูลอัปเดตล่าสุด: วันนี้</p>
+</div>
+</div>
+</div>
+<!-- Services Grid -->
+<section class="w-full max-w-container-max px-margin-mobile md:px-margin-desktop py-stack-md">
+<h2 class="font-headline-md text-headline-md text-primary mb-stack-md text-center md:text-left">บริการที่คุณสามารถตรวจสอบได้</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Service Card 1 -->
+<div class="bg-surface rounded-xl border border-outline-variant p-stack-md flex flex-col gap-stack-sm hover:shadow-lg transition-shadow group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors mb-2">
+<span class="material-symbols-outlined">local_hospital</span>
+</div>
+<h3 class="font-label-lg text-label-lg text-on-surface font-bold">สิทธิการรักษาพยาบาล</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow">ตรวจสอบสิทธิบัตรทอง ประกันสังคม และสวัสดิการข้าราชการ</p>
+<div class="mt-4 flex justify-end">
+<span class="material-symbols-outlined text-outline group-hover:text-secondary transition-colors">arrow_right_alt</span>
+</div>
+</div>
+<!-- Service Card 2 -->
+<div class="bg-surface rounded-xl border border-outline-variant p-stack-md flex flex-col gap-stack-sm hover:shadow-lg transition-shadow group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors mb-2">
+<span class="material-symbols-outlined">elderly</span>
+</div>
+<h3 class="font-label-lg text-label-lg text-on-surface font-bold">เบี้ยยังชีพผู้สูงอายุ</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow">ตรวจสอบสถานะการรับเงินอุดหนุนและรอบการจ่ายเงิน</p>
+<div class="mt-4 flex justify-end">
+<span class="material-symbols-outlined text-outline group-hover:text-secondary transition-colors">arrow_right_alt</span>
+</div>
+</div>
+<!-- Service Card 3 -->
+<div class="bg-surface rounded-xl border border-outline-variant p-stack-md flex flex-col gap-stack-sm hover:shadow-lg transition-shadow group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors mb-2">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<h3 class="font-label-lg text-label-lg text-on-surface font-bold">เงินอุดหนุนเพื่อการเลี้ยงดูเด็กแรกเกิด</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow">ตรวจสอบสิทธิและสถานะการโอนเงินช่วยเหลือรายเดือน</p>
+<div class="mt-4 flex justify-end">
+<span class="material-symbols-outlined text-outline group-hover:text-secondary transition-colors">arrow_right_alt</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Info Alert -->
+<section class="w-full max-w-container-max px-margin-mobile md:px-margin-desktop mt-stack-md">
+<div class="bg-surface-container-low border-l-4 border-primary p-4 rounded-r-xl flex gap-4 items-start">
+<span class="material-symbols-outlined text-primary mt-1">info</span>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface font-bold mb-1">ข้อมูลส่วนบุคคลของคุณปลอดภัย</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">เราใช้มาตรการรักษาความปลอดภัยขั้นสูงเพื่อปกป้องข้อมูลของคุณ ข้อมูลจะถูกใช้เพื่อการตรวจสอบสิทธิเท่านั้น</p>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-surface dark:bg-inverse-surface border-t border-outline-variant bg-surface dark:bg-inverse-surface shadow-lg fixed bottom-0 w-full z-50 flex justify-around items-center w-full px-4 py-2 pb-safe md:hidden"><button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-md text-label-md mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-1 rounded-full">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-label-md text-label-md mt-1">Check</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-1 rounded-full">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md text-label-md mt-1">History</span>
+</button></nav>
+<!-- Footer -->
+<footer class="bg-surface-container-highest dark:bg-tertiary-container border-t border-outline-variant mt-stack-lg w-full flex flex-col items-center gap-4 px-margin-mobile py-8 text-center pb-24 md:pb-8">
+<div class="flex flex-wrap justify-center gap-4 font-label-md text-label-md">
+<a class="text-on-surface-variant hover:text-secondary transition-colors opacity-80" href="#">Terms of Service</a>
+<span class="text-outline-variant">|</span>
+<a class="text-on-surface-variant hover:text-secondary transition-colors opacity-80" href="#">Accessibility</a>
+<span class="text-outline-variant">|</span>
+<a class="text-on-surface-variant hover:text-secondary transition-colors opacity-80" href="#">Data Protection</a>
+</div>
+<p class="font-label-md text-label-md text-primary dark:text-primary-fixed font-bold">© 2024 Social Welfare Department. All rights reserved.</p>
+</footer>
+
+
+<script>
+document.querySelector("form").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const age = document.getElementById("age").value;
+    const province = document.getElementById("province").value;
+    const status = document.getElementById("status").value;
+    const income = document.getElementById("income").value;
+
+    const needs = Array.from(
+        document.querySelectorAll('input[name="needs"]:checked')
+    ).map(input => input.value);
+
+    const userData = {
+        age: Number(age),
+        province: province,
+        status: status,
+        income: income,
+        needs: needs
+    };
+
+    console.log("ข้อมูลที่จะส่ง:", userData);
+
+    try {
+        const response = await fetch("http://127.0.0.1:5000/api/check-rights", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(userData)
+        });
+
+        const result = await response.json();
+
+        console.log("Backend ตอบกลับ:", result);
+
+        alert("ส่งข้อมูลไป Backend สำเร็จ!");
+
+    } catch (error) {
+        console.error(error);
+        alert("เชื่อมต่อ Backend ไม่สำเร็จ");
+    }
+});
+</script>
+</body></html>

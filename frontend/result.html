@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ผลการตรวจสอบสิทธิ</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-[#021541] text-white h-16 flex items-center justify-between px-6 shadow-md">
+
+        <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined">
+                account_balance
+            </span>
+
+            <span class="font-bold text-lg">
+                SittiCheck
+            </span>
+        </div>
+
+        <span class="text-sm opacity-80">
+            ผลการตรวจสอบสิทธิ
+        </span>
+
+    </header>
+
+
+    <!-- Main -->
+    <main class="max-w-4xl mx-auto px-4 py-10">
+
+        <!-- Title -->
+        <div class="text-center mb-8">
+
+            <div class="w-16 h-16 mx-auto rounded-full bg-green-100 flex items-center justify-center mb-4">
+
+                <span class="material-symbols-outlined text-green-600 text-4xl">
+                    check_circle
+                </span>
+
+            </div>
+
+            <h1 class="text-3xl font-bold text-[#021541]">
+                ผลการตรวจสอบสิทธิ
+            </h1>
+
+            <p class="text-gray-500 mt-2">
+                ระบบวิเคราะห์สิทธิที่คุณอาจได้รับจากข้อมูลที่กรอก
+            </p>
+
+        </div>
+
+
+        <!-- Profile -->
+        <div class="bg-white rounded-2xl shadow-md border p-6 mb-6">
+
+            <h2 class="text-xl font-bold text-[#021541] mb-5">
+                ข้อมูลของคุณ
+            </h2>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+                <div class="bg-slate-50 rounded-xl p-4">
+                    <p class="text-sm text-gray-500">
+                        อายุ
+                    </p>
+
+                    <p id="result-age" class="font-bold text-lg">
+                        -
+                    </p>
+                </div>
+
+
+                <div class="bg-slate-50 rounded-xl p-4">
+                    <p class="text-sm text-gray-500">
+                        จังหวัด
+                    </p>
+
+                    <p id="result-province" class="font-bold text-lg">
+                        -
+                    </p>
+                </div>
+
+
+                <div class="bg-slate-50 rounded-xl p-4">
+                    <p class="text-sm text-gray-500">
+                        สถานะ
+                    </p>
+
+                    <p id="result-status" class="font-bold text-lg">
+                        -
+                    </p>
+                </div>
+
+
+                <div class="bg-slate-50 rounded-xl p-4">
+                    <p class="text-sm text-gray-500">
+                        รายได้
+                    </p>
+
+                    <p id="result-income" class="font-bold text-lg">
+                        -
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Rights -->
+        <div class="bg-white rounded-2xl shadow-md border p-6">
+
+            <div class="flex items-center justify-between mb-6">
+
+                <div>
+                    <h2 class="text-xl font-bold text-[#021541]">
+                        สิทธิที่อาจได้รับ
+                    </h2>
+
+                    <p class="text-sm text-gray-500 mt-1">
+                        ระบบคัดกรองเบื้องต้นจากข้อมูลของคุณ
+                    </p>
+                </div>
+
+                <span class="material-symbols-outlined text-[#ba0a13] text-3xl">
+                    verified
+                </span>
+
+            </div>
+
+
+            <div id="rights-list" class="space-y-4">
+
+                <!-- JavaScript จะสร้างข้อมูลตรงนี้ -->
+
+            </div>
+
+
+            <!-- Disclaimer -->
+            <div class="mt-6 p-4 bg-blue-50 border-l-4 border-blue-600 rounded-r-lg">
+
+                <div class="flex gap-3">
+
+                    <span class="material-symbols-outlined text-blue-600">
+                        info
+                    </span>
+
+                    <p class="text-sm text-gray-600">
+                        ผลลัพธ์นี้เป็นการคัดกรองเบื้องต้น
+                        ควรตรวจสอบเงื่อนไขและยืนยันสิทธิกับหน่วยงานรัฐที่เกี่ยวข้องอีกครั้ง
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Buttons -->
+        <div class="flex flex-col md:flex-row gap-3 mt-6">
+
+            <button
+                onclick="history.back()"
+                class="flex-1 py-4 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 font-semibold">
+
+                ← แก้ไขข้อมูล
+
+            </button>
+
+
+            <button
+                onclick="location.href='3.html'"
+                class="flex-1 py-4 rounded-xl bg-[#ba0a13] text-white hover:bg-[#930009] font-semibold">
+
+                ตรวจสอบอีกครั้ง
+
+            </button>
+
+        </div>
+
+    </main>
+
+
+<script>
+
+    // -----------------------------
+    // รับข้อมูลจาก localStorage
+    // -----------------------------
+
+    const userData = JSON.parse(
+        localStorage.getItem("userData") || "{}"
+    );
+
+
+    // -----------------------------
+    // แสดงข้อมูลผู้ใช้
+    // -----------------------------
+
+    document.getElementById("result-age").textContent =
+        userData.age ? userData.age + " ปี" : "-";
+
+
+    document.getElementById("result-province").textContent =
+        userData.province || "-";
+
+
+    const statusText = {
+        student: "นักศึกษา",
+        employed: "วัยทำงาน",
+        unemployed: "ว่างงาน",
+        retired: "เกษียณอายุ"
+    };
+
+
+    document.getElementById("result-status").textContent =
+        statusText[userData.status] || "-";
+
+
+    const incomeText = {
+        tier1: "ต่ำกว่า 10,000 บาท",
+        tier2: "10,001 - 30,000 บาท",
+        tier3: "30,001 - 50,000 บาท",
+        tier4: "50,001 บาทขึ้นไป"
+    };
+
+
+    document.getElementById("result-income").textContent =
+        incomeText[userData.income] || "-";
+
+
+    // -----------------------------
+    // ระบบคัดกรองสิทธิเบื้องต้น
+    // -----------------------------
+
+    const rights = [];
+
+
+    const age = Number(userData.age);
+    const income = userData.income;
+    const needs = userData.needs || [];
+
+
+    // ผู้สูงอายุ
+    if (age >= 60) {
+
+        rights.push({
+            icon: "elderly",
+            title: "เบี้ยยังชีพผู้สูงอายุ",
+            description:
+                "คุณอยู่ในช่วงอายุที่ควรตรวจสอบสิทธิและเงื่อนไขการรับเบี้ยยังชีพผู้สูงอายุ",
+            color: "orange"
+        });
+
+    }
+
+
+    // รายได้น้อย
+    if (income === "tier1") {
+
+        rights.push({
+            icon: "payments",
+            title: "สวัสดิการสำหรับผู้มีรายได้น้อย",
+            description:
+                "จากช่วงรายได้ที่ระบุ คุณควรตรวจสอบโครงการช่วยเหลือสำหรับผู้มีรายได้น้อย",
+            color: "green"
+        });
+
+    }
+
+
+    // นักศึกษา
+    if (userData.status === "student") {
+
+        rights.push({
+            icon: "school",
+            title: "ทุนการศึกษาและความช่วยเหลือด้านการศึกษา",
+            description:
+                "คุณสามารถตรวจสอบทุนการศึกษาและโครงการช่วยเหลือด้านการศึกษาที่เกี่ยวข้อง",
+            color: "blue"
+        });
+
+    }
+
+
+    // ความต้องการด้านการแพทย์
+    if (needs.includes("medical")) {
+
+        rights.push({
+            icon: "medical_services",
+            title: "สิทธิด้านการรักษาพยาบาล",
+            description:
+                "คุณเลือกความช่วยเหลือด้านการแพทย์ ระบบแนะนำให้ตรวจสอบสิทธิการรักษาที่เกี่ยวข้อง",
+            color: "red"
+        });
+
+    }
+
+
+    // ความช่วยเหลือทางการเงิน
+    if (needs.includes("financial")) {
+
+        rights.push({
+            icon: "account_balance_wallet",
+            title: "ความช่วยเหลือด้านการเงิน",
+            description:
+                "ควรตรวจสอบโครงการเงินช่วยเหลือและสวัสดิการที่ตรงกับสถานะของคุณ",
+            color: "green"
+        });
+
+    }
+
+
+    // การศึกษา
+    if (needs.includes("education")) {
+
+        rights.push({
+            icon: "school",
+            title: "ทุนการศึกษา",
+            description:
+                "ระบบแนะนำให้ตรวจสอบทุนการศึกษาและโครงการสนับสนุนด้านการศึกษา",
+            color: "blue"
+        });
+
+    }
+
+
+    // ที่อยู่อาศัย
+    if (needs.includes("housing")) {
+
+        rights.push({
+            icon: "home",
+            title: "ความช่วยเหลือด้านที่อยู่อาศัย",
+            description:
+                "คุณสามารถตรวจสอบโครงการช่วยเหลือด้านที่อยู่อาศัยและสาธารณูปโภค",
+            color: "purple"
+        });
+
+    }
+
+
+    // -----------------------------
+    // ถ้าไม่มีสิทธิที่ตรง
+    // -----------------------------
+
+    if (rights.length === 0) {
+
+        rights.push({
+            icon: "search",
+            title: "ยังไม่พบสิทธิที่ตรงจากข้อมูลเบื้องต้น",
+            description:
+                "ลองเลือกประเภทความช่วยเหลือที่ต้องการเพิ่มเติม เพื่อให้ระบบคัดกรองได้ละเอียดขึ้น",
+            color: "gray"
+        });
+
+    }
+
+
+    // -----------------------------
+    // แสดงสิทธิ
+    // -----------------------------
+
+    const rightsList =
+        document.getElementById("rights-list");
+
+
+    rights.forEach(right => {
+
+        const card = document.createElement("div");
+
+        card.className =
+            "border rounded-xl p-5 flex gap-4 hover:shadow-md transition";
+
+
+        card.innerHTML = `
+
+            <div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center flex-shrink-0">
+
+                <span class="material-symbols-outlined text-[#ba0a13]">
+                    ${right.icon}
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <h3 class="font-bold text-lg text-[#021541]">
+                    ${right.title}
+                </h3>
+
+                <p class="text-gray-600 text-sm mt-1 leading-6">
+                    ${right.description}
+                </p>
+
+                <button
+                    class="mt-3 text-[#ba0a13] text-sm font-semibold">
+                    ดูรายละเอียดสิทธิ →
+                </button>
+
+            </div>
+
+        `;
+
+        rightsList.appendChild(card);
+
+    });
+
+</script>
+
+</body>
+</html>

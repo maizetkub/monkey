@@ -1,0 +1,36 @@
+[
+  {
+    "id": "elderly-001",
+    "name": "สิทธิสำหรับผู้สูงอายุ",
+    "description": "สิทธิสำหรับบุคคลที่มีอายุอยู่ในเกณฑ์ผู้สูงอายุ",
+    "source": "ข้อมูลทดสอบ",
+    "conditions": {
+      "min_age": 60
+    },
+    "needs": [
+      "elderly",
+      "financial"
+    ]
+  },
+  {
+    "id": "disabled-001",
+    "name": "สิทธิสำหรับคนพิการ",
+    "description": "สิทธิสำหรับผู้ที่มีสถานะเป็นคนพิการ",
+    "source": "ข้อมูลทดสอบ",
+    "conditions": {},
+    "needs": [
+      "disabled",
+      "financial"
+    ]
+  },
+  {
+    "id": "education-001",
+    "name": "สิทธิด้านการศึกษา",
+    "description": "สิทธิหรือความช่วยเหลือด้านการศึกษา",
+    "source": "ข้อมูลทดสอบ",
+    "conditions": {},
+    "needs": [
+      "education"
+    ]
+  }
+]

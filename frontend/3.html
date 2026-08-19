@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ตรวจสอบสิทธิสวัสดิการ</title>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+
+    <script>
+
+        tailwind.config = {
+
+            darkMode: "class",
+
+            theme: {
+
+                extend: {
+
+                    colors: {
+
+                        "inverse-surface": "#253144",
+                        "secondary-container": "#de2d29",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#ba0a13",
+                        "primary": "#021541",
+                        "on-secondary-container": "#fffbff",
+                        "background": "#f9f9ff",
+                        "on-surface": "#0f1c2e",
+                        "inverse-primary": "#b5c5f9",
+                        "on-surface-variant": "#45464f",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#919497",
+                        "surface-container-low": "#f0f3ff",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#354572",
+                        "surface-container-high": "#dee8ff",
+                        "tertiary-fixed": "#e0e3e6",
+                        "on-error": "#ffffff",
+                        "tertiary": "#15191b",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#051944",
+                        "on-secondary-fixed": "#410002",
+                        "on-background": "#0f1c2e",
+                        "primary-fixed-dim": "#b5c5f9",
+                        "surface-dim": "#cedaf4",
+                        "secondary-fixed": "#ffdad5",
+                        "tertiary-fixed-dim": "#c4c7ca",
+                        "surface-bright": "#f9f9ff",
+                        "on-tertiary-fixed": "#191c1e",
+                        "inverse-on-surface": "#ebf1ff",
+                        "outline-variant": "#c5c6d0",
+                        "on-secondary-fixed-variant": "#930009",
+                        "surface-variant": "#d7e3fc",
+                        "on-primary": "#ffffff",
+                        "outline": "#757680",
+                        "surface-container-highest": "#d7e3fc",
+                        "on-tertiary-fixed-variant": "#44474a",
+                        "primary-fixed": "#dae1ff",
+                        "primary-container": "#1a2b56",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#8393c5",
+                        "secondary-fixed-dim": "#ffb4ab",
+                        "tertiary-container": "#2a2d30",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#4d5d8b"
+
+                    },
+
+
+                    borderRadius: {
+
+                        DEFAULT: "0.125rem",
+                        lg: "0.25rem",
+                        xl: "0.5rem",
+                        full: "0.75rem"
+
+                    },
+
+
+                    spacing: {
+
+                        base: "8px",
+                        "margin-desktop": "40px",
+                        "container-max": "1200px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px",
+                        gutter: "24px",
+                        "margin-mobile": "16px"
+
+                    },
+
+
+                    fontFamily: {
+
+                        "body-md": ["Be Vietnam Pro"],
+                        "headline-lg": ["Be Vietnam Pro"],
+                        "label-md": ["Be Vietnam Pro"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "label-lg": ["Be Vietnam Pro"],
+                        "headline-lg-mobile": ["Be Vietnam Pro"],
+                        "headline-xl": ["Be Vietnam Pro"],
+                        "headline-md": ["Be Vietnam Pro"]
+
+                    },
+
+
+                    fontSize: {
+
+                        "body-md": [
+                            "16px",
+                            {
+                                lineHeight: "24px",
+                                fontWeight: "400"
+                            }
+                        ],
+
+                        "headline-lg": [
+                            "32px",
+                            {
+                                lineHeight: "40px",
+                                fontWeight: "700"
+                            }
+                        ],
+
+                        "label-md": [
+                            "12px",
+                            {
+                                lineHeight: "16px",
+                                fontWeight: "500"
+                            }
+                        ],
+
+                        "body-lg": [
+                            "18px",
+                            {
+                                lineHeight: "28px",
+                                fontWeight: "400"
+                            }
+                        ],
+
+                        "label-lg": [
+                            "14px",
+                            {
+                                lineHeight: "20px",
+                                fontWeight: "600"
+                            }
+                        ],
+
+                        "headline-lg-mobile": [
+                            "28px",
+                            {
+                                lineHeight: "36px",
+                                fontWeight: "700"
+                            }
+                        ],
+
+                        "headline-xl": [
+                            "40px",
+                            {
+                                lineHeight: "52px",
+                                fontWeight: "700"
+                            }
+                        ],
+
+                        "headline-md": [
+                            "24px",
+                            {
+                                lineHeight: "32px",
+                                fontWeight: "600"
+                            }
+                        ]
+
+                    }
+
+                }
+
+            }
+
+        };
+
+    </script>
+
+
+    <style>
+
+        body {
+            font-family: "Be Vietnam Pro", sans-serif;
+        }
+
+    </style>
+
+</head>
+
+
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+
+
+<!-- ========================================================= -->
+<!-- HEADER -->
+<!-- ========================================================= -->
+
+<header class="bg-primary sticky top-0 z-50 shadow-md">
+
+    <div class="flex justify-between items-center w-full px-margin-mobile h-16 max-w-container-max mx-auto">
+
+        <button
+            type="button"
+            aria-label="Home"
+            class="text-on-primary opacity-80 hover:bg-white/10 transition-colors p-2 rounded-full">
+
+            <span class="material-symbols-outlined">
+                account_balance
+            </span>
+
+        </button>
+
+
+        <h1 class="font-headline-md font-bold text-on-primary">
+
+            SittiCheck
+
+        </h1>
+
+
+        <button
+            type="button"
+            aria-label="Menu"
+            class="text-on-primary opacity-80 hover:bg-white/10 transition-colors p-2 rounded-full">
+
+            <span class="material-symbols-outlined">
+                menu
+            </span>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- ========================================================= -->
+<!-- MAIN -->
+<!-- ========================================================= -->
+
+<main class="flex-grow pb-24 md:pb-8">
+
+
+    <!-- ===================================================== -->
+    <!-- HERO -->
+    <!-- ===================================================== -->
+
+    <div class="relative w-full h-48 md:h-64 bg-primary overflow-hidden">
+
+        <div
+            class="absolute inset-0 bg-cover bg-center opacity-30 mix-blend-overlay"
+            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBeiZmOjCINWqUCvhVJPNpEOpfKEsQxAlLVOuxxA-WNPf_6AhIAOXp7pH1SiuIS_A1_521Xhxkhl0SIo-89jAfUTDCZSVKluw7vjo-TTYDJu0XVzOxa7_om_In28BJc04L5TL0unQtd-7OU01cDjXOCe-qAW4JRV24OiGqiEtgKTWdpkWxXxPIr95ldxmVrmyatTt4nQckFAFGX5oVXfXp0iG1o1GqgYySyRU2_cHY-5LFT_45bd1Rzyw');">
+        </div>
+
+
+        <div class="absolute inset-0 bg-gradient-to-b from-primary/80 to-primary"></div>
+
+
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+
+            <span class="material-symbols-outlined text-4xl text-on-primary mb-2">
+                fact_check
+            </span>
+
+
+            <h2 class="font-headline-lg-mobile md:font-headline-lg text-on-primary mb-2">
+
+                ตรวจสอบสิทธิสวัสดิการ
+
+            </h2>
+
+
+            <p class="font-body-md text-primary-fixed-dim max-w-md mx-auto">
+
+                กรุณากรอกข้อมูลเพื่อตรวจสอบสิทธิสวัสดิการแห่งรัฐที่คุณอาจได้รับ
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- FORM -->
+    <!-- ===================================================== -->
+
+    <div class="max-w-3xl mx-auto px-margin-mobile -mt-8 relative z-10">
+
+        <div class="bg-surface rounded-xl shadow-lg border border-outline-variant p-6 md:p-8">
+
+
+            <form id="rights-form" class="space-y-stack-lg">
+
+
+                <!-- ================================================= -->
+                <!-- SECTION 1 -->
+                <!-- ================================================= -->
+
+                <div class="space-y-stack-md">
+
+                    <h3 class="font-headline-md text-primary border-b border-surface-variant pb-2">
+
+                        1. ข้อมูลส่วนตัว
+
+                    </h3>
+
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+
+
+                        <!-- อายุ -->
+
+                        <div class="space-y-stack-sm">
+
+                            <label
+                                class="font-label-lg text-on-surface block"
+                                for="age">
+
+                                อายุ (ปี)
+                                <span class="text-error">*</span>
+
+                            </label>
+
+
+                            <input
+                                class="w-full rounded-lg border-outline-variant bg-surface text-on-surface focus:border-primary focus:ring-primary shadow-sm"
+                                id="age"
+                                name="age"
+                                placeholder="เช่น 35"
+                                min="0"
+                                max="120"
+                                required
+                                type="number">
+
+                        </div>
+
+
+                        <!-- ================================================= -->
+                        <!-- จังหวัด -->
+                        <!-- ================================================= -->
+
+                        <div class="space-y-stack-sm">
+
+                            <label
+                                class="font-label-lg text-on-surface block"
+                                for="province">
+
+                                จังหวัดที่พักอาศัย
+                                <span class="text-error">*</span>
+
+                            </label>
+
+
+                            <select
+                                class="w-full rounded-lg border-outline-variant bg-surface text-on-surface focus:border-primary focus:ring-primary shadow-sm"
+                                id="province"
+                                name="province"
+                                required>
+
+                                <option disabled selected value="">
+                                    เลือกจังหวัด
+                                </option>
+
+                                <option value="bangkok">กรุงเทพมหานคร</option>
+                                <option value="krabi">กระบี่</option>
+                                <option value="kanchanaburi">กาญจนบุรี</option>
+                                <option value="kalasin">กาฬสินธุ์</option>
+                                <option value="kamphaeng_phet">กำแพงเพชร</option>
+                                <option value="khon_kaen">ขอนแก่น</option>
+                                <option value="chanthaburi">จันทบุรี</option>
+                                <option value="chachoengsao">ฉะเชิงเทรา</option>
+                                <option value="chonburi">ชลบุรี</option>
+                                <option value="chai_nat">ชัยนาท</option>
+                                <option value="chaiyaphum">ชัยภูมิ</option>
+                                <option value="chumphon">ชุมพร</option>
+                                <option value="trang">ตรัง</option>
+                                <option value="trat">ตราด</option>
+                                <option value="tak">ตาก</option>
+                                <option value="nakhon_nayok">นครนายก</option>
+                                <option value="nakhon_pathom">นครปฐม</option>
+                                <option value="nakhon_phanom">นครพนม</option>
+                                <option value="nakhon_ratchasima">นครราชสีมา</option>
+                                <option value="nakhon_si_thammarat">นครศรีธรรมราช</option>
+                                <option value="nakhon_sawan">นครสวรรค์</option>
+                                <option value="nonthaburi">นนทบุรี</option>
+                                <option value="narathiwat">นราธิวาส</option>
+                                <option value="nan">น่าน</option>
+                                <option value="bueng_kan">บึงกาฬ</option>
+                                <option value="buriram">บุรีรัมย์</option>
+                                <option value="pathum_thani">ปทุมธานี</option>
+                                <option value="prachuap_khirikhan">ประจวบคีรีขันธ์</option>
+                                <option value="prachinburi">ปราจีนบุรี</option>
+                                <option value="pattani">ปัตตานี</option>
+                                <option value="phayao">พะเยา</option>
+                                <option value="phang_nga">พังงา</option>
+                                <option value="phatthalung">พัทลุง</option>
+                                <option value="phichit">พิจิตร</option>
+                                <option value="phitsanulok">พิษณุโลก</option>
+                                <option value="phuket">ภูเก็ต</option>
+                                <option value="maha_sarakham">มหาสารคาม</option>
+                                <option value="mukdahan">มุกดาหาร</option>
+                                <option value="yasothon">ยโสธร</option>
+                                <option value="yala">ยะลา</option>
+                                <option value="roi_et">ร้อยเอ็ด</option>
+                                <option value="ranong">ระนอง</option>
+                                <option value="rayong">ระยอง</option>
+                                <option value="ratchaburi">ราชบุรี</option>
+                                <option value="lopburi">ลพบุรี</option>
+                                <option value="lampang">ลำปาง</option>
+                                <option value="lamphun">ลำพูน</option>
+                                <option value="sisaket">ศรีสะเกษ</option>
+                                <option value="sakonnakhon">สกลนคร</option>
+                                <option value="songkhla">สงขลา</option>
+                                <option value="satun">สตูล</option>
+                                <option value="samut_prakan">สมุทรปราการ</option>
+                                <option value="samut_songkhram">สมุทรสงคราม</option>
+                                <option value="samut_sakhon">สมุทรสาคร</option>
+                                <option value="sa_kaeo">สระแก้ว</option>
+                                <option value="sara_buri">สระบุรี</option>
+                                <option value="sing_buri">สิงห์บุรี</option>
+                                <option value="sukhothai">สุโขทัย</option>
+                                <option value="suphan_buri">สุพรรณบุรี</option>
+                                <option value="surat_thani">สุราษฎร์ธานี</option>
+                                <option value="surin">สุรินทร์</option>
+                                <option value="nong_khai">หนองคาย</option>
+                                <option value="nong_bua_lamphu">หนองบัวลำภู</option>
+                                <option value="ang_thong">อ่างทอง</option>
+                                <option value="amnat_charoen">อำนาจเจริญ</option>
+                                <option value="udon_thani">อุดรธานี</option>
+                                <option value="uttaradit">อุตรดิตถ์</option>
+                                <option value="uthai_thani">อุทัยธานี</option>
+                                <option value="ubon_ratchathani">อุบลราชธานี</option>
+                                <option value="chiang_mai">เชียงใหม่</option>
+                                <option value="chiang_rai">เชียงราย</option>
+                                <option value="phetchaburi">เพชรบุรี</option>
+                                <option value="phetchabun">เพชรบูรณ์</option>
+                                <option value="phrae">แพร่</option>
+                                <option value="mae_hong_son">แม่ฮ่องสอน</option>
+                                <option value="loei">เลย</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- ================================================= -->
+                        <!-- สัญชาติ -->
+                        <!-- ================================================= -->
+
+                        <div class="space-y-stack-sm">
+
+                            <label
+                                class="font-label-lg text-on-surface block"
+                                for="nationality">
+
+                                สัญชาติ
+                                <span class="text-error">*</span>
+
+                            </label>
+
+
+                            <select
+                                class="w-full rounded-lg border-outline-variant bg-surface text-on-surface focus:border-primary focus:ring-primary shadow-sm"
+                                id="nationality"
+                                name="nationality"
+                                required>
+
+                                <option disabled selected value="">
+                                    เลือกสัญชาติ
+                                </option>
+
+                                <option value="thai">
+                                    ไทย
+                                </option>
+
+                                <option value="other">
+                                    อื่นๆ
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- SECTION 2 การทำงาน -->
+                <!-- ================================================= -->
+
+                <div class="space-y-stack-md">
+
+                    <h3 class="font-headline-md text-primary border-b border-surface-variant pb-2">
+
+                        2. การทำงาน
+
+                    </h3>
+
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+
+
+                        <!-- สถานะ -->
+
+                        <div class="space-y-stack-sm">
+
+                            <label
+                                class="font-label-lg text-on-surface block"
+                                for="employment_status">
+
+                                สถานะการทำงาน
+                                <span class="text-error">*</span>
+
+                            </label>
+
+
+                            <select
+                                class="w-full rounded-lg border-outline-variant bg-surface text-on-surface focus:border-primary focus:ring-primary shadow-sm"
+                                id="employment_status"
+                                name="employment_status"
+                                required>
+
+                                <option disabled selected value="">
+                                    เลือกสถานะ
+                                </option>
+
+                                <option value="government">
+                                    ข้าราชการ
+                                </option>
+
+                                <option value="state_enterprise">
+                                    รัฐวิสาหกิจ
+                                </option>
+
+                                <option value="private_sector">
+                                    เอกชน
+                                </option>
+
+                                <option value="freelance">
+                                    อาชีพอิสระ
+                                </option>
+
+                                <option value="employee">
+                                    ลูกจ้าง
+                                </option>
+
+                                <option value="student">
+                                    นักเรียน/นักศึกษา
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- ================================================= -->
+                        <!-- ผู้ประกันตน -->
+                        <!-- ================================================= -->
+
+                        <div
+                            id="social-security-field"
+                            class="space-y-stack-sm">
+
+                            <label
+                                class="font-label-lg text-on-surface block"
+                                for="social_security">
+
+                                ผู้ประกันตน
+                                <span class="text-error">*</span>
+
+                            </label>
+
+
+                            <select
+                                class="w-full rounded-lg border-outline-variant bg-surface text-on-surface focus:border-primary focus:ring-primary"
+                                id="social_security"
+                                name="social_security">
+
+                                <option disabled selected value="">
+                                    เลือกสถานะผู้ประกันตน
+                                </option>
+
+                                <option value="none">
+                                    ไม่เป็นผู้ประกันตน
+                                </option>
+
+                                <option value="m33">
+                                    มาตรา 33
+                                </option>
+
+                                <option value="m39">
+                                    มาตรา 39
+                                </option>
+
+                                <option value="m40">
+                                    มาตรา 40
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- ================================================= -->
+                        <!-- อายุการทำงาน -->
+                        <!-- ================================================= -->
+
+                        <div
+                            id="work-experience-field"
+                            class="space-y-stack-sm">
+
+                            <label
+                                class="font-label-lg text-on-surface block"
+                                for="work_experience">
+
+                                อายุการทำงาน (ปี)
+
+                            </label>
+
+
+                            <input
+                                class="w-full rounded-lg border-outline-variant bg-surface text-on-surface focus:border-primary focus:ring-primary shadow-sm"
+                                id="work_experience"
+                                name="work_experience"
+                                placeholder="เช่น 5"
+                                min="0"
+                                type="number">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- SECTION 3 รายได้ -->
+                <!-- ================================================= -->
+
+                <div class="space-y-stack-md">
+
+                    <h3 class="font-headline-md text-primary border-b border-surface-variant pb-2">
+
+                        3. รายได้
+
+                    </h3>
+
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+
+
+                        <!-- รายได้ส่วนตัว -->
+
+                        <div class="space-y-stack-sm">
+
+                            <label
+                                class="font-label-lg text-on-surface block"
+                                for="personal_income">
+
+                                รายได้ส่วนตัว (บาท/เดือน)
+                                <span class="text-error">*</span>
+
+                            </label>
+
+
+                            <select
+                                class="w-full rounded-lg border-outline-variant bg-surface text-on-surface focus:border-primary focus:ring-primary shadow-sm"
+                                id="personal_income"
+                                name="personal_income"
+                                required>
+
+                                <option disabled selected value="">
+                                    เลือกช่วงรายได้
+                                </option>
+
+                                <option value="tier1">
+                                    ไม่มีรายได้
+                                </option>
+
+                                <option value="tier2">
+                                    ต่ำกว่า 10,000 บาท
+                                </option>
+
+                                <option value="tier3">
+                                    10,001 - 30,000 บาท
+                                </option>
+
+                                <option value="tier4">
+                                    30,001 บาท ขึ้นไป
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- รายได้ครัวเรือน -->
+
+                        <div class="space-y-stack-sm">
+
+                            <label
+                                class="font-label-lg text-on-surface block"
+                                for="family_income">
+
+                                รายได้ครัวเรือน (บาท/ปี)
+                                <span class="text-error">*</span>
+
+                            </label>
+
+
+                            <select
+                                class="w-full rounded-lg border-outline-variant bg-surface text-on-surface focus:border-primary focus:ring-primary shadow-sm"
+                                id="family_income"
+                                name="family_income"
+                                required>
+
+                                <option disabled selected value="">
+                                    เลือกช่วงรายได้
+                                </option>
+
+                                <option value="tier1">
+                                    ต่ำกว่า 100,000 บาท
+                                </option>
+
+                                <option value="tier2">
+                                    100,000-200,000 บาท
+                                </option>
+
+                                <option value="tier3">
+                                    200,000-300,000 บาท
+                                </option>
+
+                                <option value="tier4">
+                                    300,000 บาท ขึ้นไป
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- SECTION 4 ครอบครัว -->
+                <!-- ================================================= -->
+
+                <div class="space-y-stack-md">
+
+                    <h3 class="font-headline-md text-primary border-b border-surface-variant pb-2">
+
+                        4. ครอบครัว
+
+                    </h3>
+
+
+                    <div class="space-y-stack-sm">
+
+                        <label
+                            class="font-label-lg text-on-surface block"
+                            for="father_job">
+
+                            อาชีพของบิดา
+
+                        </label>
+
+                        <input
+                            class="w-full rounded-lg border-outline-variant bg-surface text-on-surface focus:border-primary focus:ring-primary shadow-sm"
+                            id="father_job"
+                            name="father_job"
+                            placeholder="เช่น ข้าราชการ, ค้าขาย"
+                            type="text">
+
+                    </div>
+
+
+                    <div class="space-y-stack-sm">
+
+                        <label
+                            class="font-label-lg text-on-surface block"
+                            for="mother_job">
+
+                            อาชีพของมารดา
+
+                        </label>
+
+                        <input
+                            class="w-full rounded-lg border-outline-variant bg-surface text-on-surface focus:border-primary focus:ring-primary shadow-sm"
+                            id="mother_job"
+                            name="mother_job"
+                            placeholder="เช่น พนักงานบริษัท, แม่บ้าน"
+                            type="text">
+
+                    </div>
+
+
+                    <div class="space-y-stack-sm">
+
+                        <label
+                            class="font-label-lg text-on-surface block"
+                            for="family_members">
+
+                            จำนวนสมาชิกในครัวเรือน
+                            <span class="text-error">*</span>
+
+                        </label>
+
+                        <input
+                            class="w-full rounded-lg border-outline-variant bg-surface text-on-surface focus:border-primary focus:ring-primary shadow-sm"
+                            id="family_members"
+                            name="family_members"
+                            placeholder="เช่น 3"
+                            min="1"
+                            required
+                            type="number">
+
+                    </div>
+
+
+                    <div class="space-y-stack-sm">
+
+                        <label class="font-label-lg text-on-surface block mb-2">
+
+                            สมาชิกในครัวเรือนประกอบด้วย
+                            (เลือกได้มากกว่า 1 ข้อ)
+
+                        </label>
+
+
+                        <div class="flex flex-col space-y-2">
+
+
+                            <label class="inline-flex items-center">
+
+                                <input
+                                    class="rounded border-outline text-primary focus:ring-primary"
+                                    name="family_comp"
+                                    type="checkbox"
+                                    value="children">
+
+                                <span class="ml-2">
+                                    มีเด็ก (อายุต่ำกว่า 18 ปี)
+                                </span>
+
+                            </label>
+
+
+                            <label class="inline-flex items-center">
+
+                                <input
+                                    class="rounded border-outline text-primary focus:ring-primary"
+                                    name="family_comp"
+                                    type="checkbox"
+                                    value="elderly">
+
+                                <span class="ml-2">
+                                    มีผู้สูงอายุ (อายุ 60 ปีขึ้นไป)
+                                </span>
+
+                            </label>
+
+
+                            <label class="inline-flex items-center">
+
+                                <input
+                                    class="rounded border-outline text-primary focus:ring-primary"
+                                    name="family_comp"
+                                    type="checkbox"
+                                    value="disabled">
+
+                                <span class="ml-2">
+                                    มีคนพิการ
+                                </span>
+
+                            </label>
+
+
+                            <label class="inline-flex items-center">
+
+                                <input
+                                    class="rounded border-outline text-primary focus:ring-primary"
+                                    name="family_comp"
+                                    type="checkbox"
+                                    value="marriage">
+
+                                <span class="ml-2">
+                                    การสมรส
+                                </span>
+
+                            </label>
+
+
+                            <label class="inline-flex items-center">
+
+                                <input
+                                    class="rounded border-outline text-primary focus:ring-primary"
+                                    name="family_comp"
+                                    type="checkbox"
+                                    value="childbirth">
+
+                                <span class="ml-2">
+                                    การคลอดบุตร
+                                </span>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- SECTION 5 -->
+                <!-- ================================================= -->
+
+                <div class="space-y-stack-md">
+
+                    <h3 class="font-headline-md text-primary border-b border-surface-variant pb-2">
+
+                        5. สถานะเฉพาะ
+
+                    </h3>
+
+
+                    <div class="space-y-stack-sm">
+
+                        <label class="font-label-lg text-on-surface block mb-2">
+
+                            คุณมีสถานะใดต่อไปนี้
+                            (เลือกได้มากกว่า 1 ข้อ)
+
+                        </label>
+
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+
+
+                            <label class="flex items-center p-3 rounded-lg border border-outline-variant hover:bg-surface-container-low cursor-pointer">
+
+                                <input
+                                    class="w-5 h-5 rounded border-outline text-primary focus:ring-primary"
+                                    name="special_status"
+                                    type="checkbox"
+                                    value="farmer">
+
+                                <span class="ml-3">
+                                    เกษตรกร
+                                </span>
+
+                            </label>
+
+
+                            <label class="flex items-center p-3 rounded-lg border border-outline-variant hover:bg-surface-container-low cursor-pointer">
+
+                                <input
+                                    class="w-5 h-5 rounded border-outline text-primary focus:ring-primary"
+                                    name="special_status"
+                                    type="checkbox"
+                                    value="disabled">
+
+                                <span class="ml-3">
+                                    ผู้พิการ
+                                </span>
+
+                            </label>
+
+
+                            <label class="flex items-center p-3 rounded-lg border border-outline-variant hover:bg-surface-container-low cursor-pointer">
+
+                                <input
+                                    class="w-5 h-5 rounded border-outline text-primary focus:ring-primary"
+                                    name="special_status"
+                                    type="checkbox"
+                                    value="elderly">
+
+                                <span class="ml-3">
+                                    ผู้สูงอายุ
+                                </span>
+
+                            </label>
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- SECTION 6 -->
+                <!-- ================================================= -->
+
+                <div class="space-y-stack-md">
+
+                    <h3 class="font-headline-md text-primary border-b border-surface-variant pb-2">
+
+                        6. ความต้องการ
+
+                    </h3>
+
+
+                    <div class="space-y-stack-sm">
+
+                        <label class="font-label-lg text-on-surface block mb-2">
+
+                            ความช่วยเหลือที่ต้องการ
+                            (เลือกได้มากกว่า 1 ข้อ)
+
+                        </label>
+
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+
+
+                            <label class="flex items-center p-3 rounded-lg border border-outline-variant hover:bg-surface-container-low cursor-pointer">
+
+                                <input
+                                    class="w-5 h-5 rounded border-outline text-primary focus:ring-primary"
+                                    name="needs"
+                                    type="checkbox"
+                                    value="medical">
+
+                                <span class="material-symbols-outlined text-secondary mr-2 ml-3">
+                                    medical_services
+                                </span>
+
+                                <span>
+                                    การรักษาพยาบาล
+                                </span>
+
+                            </label>
+
+
+                            <label class="flex items-center p-3 rounded-lg border border-outline-variant hover:bg-surface-container-low cursor-pointer">
+
+                                <input
+                                    class="w-5 h-5 rounded border-outline text-primary focus:ring-primary"
+                                    name="needs"
+                                    type="checkbox"
+                                    value="financial">
+
+                                <span class="material-symbols-outlined text-secondary mr-2 ml-3">
+                                    payments
+                                </span>
+
+                                <span>
+                                    เงินช่วยเหลือ
+                                </span>
+
+                            </label>
+
+
+                            <label class="flex items-center p-3 rounded-lg border border-outline-variant hover:bg-surface-container-low cursor-pointer">
+
+                                <input
+                                    class="w-5 h-5 rounded border-outline text-primary focus:ring-primary"
+                                    name="needs"
+                                    type="checkbox"
+                                    value="education">
+
+                                <span class="material-symbols-outlined text-secondary mr-2 ml-3">
+                                    school
+                                </span>
+
+                                <span>
+                                    การศึกษา
+                                </span>
+
+                            </label>
+
+
+                            <label class="flex items-center p-3 rounded-lg border border-outline-variant hover:bg-surface-container-low cursor-pointer">
+
+                                <input
+                                    class="w-5 h-5 rounded border-outline text-primary focus:ring-primary"
+                                    name="needs"
+                                    type="checkbox"
+                                    value="housing">
+
+                                <span class="material-symbols-outlined text-secondary mr-2 ml-3">
+                                    home
+                                </span>
+
+                                <span>
+                                    ที่อยู่อาศัย
+                                </span>
+
+                            </label>
+
+
+                            <label class="flex items-center p-3 rounded-lg border border-outline-variant hover:bg-surface-container-low cursor-pointer">
+
+                                <input
+                                    class="w-5 h-5 rounded border-outline text-primary focus:ring-primary"
+                                    name="needs"
+                                    type="checkbox"
+                                    value="unemployment">
+
+                                <span class="material-symbols-outlined text-secondary mr-2 ml-3">
+                                    work_off
+                                </span>
+
+                                <span>
+                                    การว่างงาน
+                                </span>
+
+                            </label>
+
+
+                            <label class="flex items-center p-3 rounded-lg border border-outline-variant hover:bg-surface-container-low cursor-pointer">
+
+                                <input
+                                    class="w-5 h-5 rounded border-outline text-primary focus:ring-primary"
+                                    name="needs"
+                                    type="checkbox"
+                                    value="family">
+
+                                <span class="material-symbols-outlined text-secondary mr-2 ml-3">
+                                    family_restroom
+                                </span>
+
+                                <span>
+                                    เด็ก/ครอบครัว
+                                </span>
+
+                            </label>
+
+
+                            <label class="flex items-center p-3 rounded-lg border border-outline-variant hover:bg-surface-container-low cursor-pointer">
+
+                                <input
+                                    class="w-5 h-5 rounded border-outline text-primary focus:ring-primary"
+                                    name="needs"
+                                    type="checkbox"
+                                    value="elderly">
+
+                                <span class="material-symbols-outlined text-secondary mr-2 ml-3">
+                                    elderly
+                                </span>
+
+                                <span>
+                                    ผู้สูงอายุ
+                                </span>
+
+                            </label>
+
+
+                            <label class="flex items-center p-3 rounded-lg border border-outline-variant hover:bg-surface-container-low cursor-pointer">
+
+                                <input
+                                    class="w-5 h-5 rounded border-outline text-primary focus:ring-primary"
+                                    name="needs"
+                                    type="checkbox"
+                                    value="disabled">
+
+                                <span class="material-symbols-outlined text-secondary mr-2 ml-3">
+                                    accessible
+                                </span>
+
+                                <span>
+                                    คนพิการ
+                                </span>
+
+                            </label>
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- BUTTON -->
+                <!-- ================================================= -->
+
+                <div class="pt-6">
+
+                    <button
+                        class="w-full bg-secondary hover:bg-secondary/90 text-on-secondary font-label-lg py-4 rounded-lg shadow-md transition-all flex items-center justify-center"
+                        type="submit">
+
+                        <span class="material-symbols-outlined mr-2">
+                            fact_check
+                        </span>
+
+                        ตรวจสอบสิทธิ
+
+                    </button>
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- ========================================================= -->
+<!-- MOBILE NAV -->
+<!-- ========================================================= -->
+
+<nav class="bg-surface border-t border-outline-variant shadow-lg fixed bottom-0 w-full z-50 md:hidden">
+
+    <div class="flex justify-around items-center w-full px-4 py-2">
+
+
+        <a
+            class="flex flex-col items-center justify-center text-on-surface-variant p-2 rounded-lg"
+            href="#">
+
+            <span class="material-symbols-outlined">
+                home
+            </span>
+
+            <span class="text-xs mt-1">
+                Home
+            </span>
+
+        </a>
+
+
+        <a
+            class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1"
+            href="#">
+
+            <span class="material-symbols-outlined">
+                fact_check
+            </span>
+
+            <span class="text-xs mt-1 font-bold">
+                Check
+            </span>
+
+        </a>
+
+
+        <a
+            class="flex flex-col items-center justify-center text-on-surface-variant p-2 rounded-lg"
+            href="#">
+
+            <span class="material-symbols-outlined">
+                history
+            </span>
+
+            <span class="text-xs mt-1">
+                History
+            </span>
+
+        </a>
+
+
+    </div>
+
+</nav>
+
+
+<!-- ========================================================= -->
+<!-- JAVASCRIPT -->
+<!-- ========================================================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+
+    // =====================================================
+    // ดึง Element
+    // =====================================================
+
+    const employmentStatus =
+        document.getElementById("employment_status");
+
+    const socialSecurity =
+        document.getElementById("social_security");
+
+    const socialSecurityField =
+        document.getElementById("social-security-field");
+
+    const workExperience =
+        document.getElementById("work_experience");
+
+    const workExperienceField =
+        document.getElementById("work-experience-field");
+
+
+    // =====================================================
+    // เปลี่ยนตามสถานะการทำงาน
+    // =====================================================
+
+    function updateEmploymentFields() {
+
+        const status = employmentStatus.value;
+
+
+        // =================================================
+        // ข้าราชการ
+        // =================================================
+
+        if (status === "government") {
+
+            socialSecurityField.style.display = "none";
+
+            socialSecurity.value = "";
+
+            socialSecurity.disabled = true;
+
+            socialSecurity.required = false;
+
+
+            workExperienceField.style.display = "";
+
+            workExperience.disabled = false;
+
+            workExperience.required = false;
+
+        }
+
+
+        // =================================================
+        // นักเรียน / นักศึกษา
+        // =================================================
+
+        else if (status === "student") {
+
+            socialSecurityField.style.display = "none";
+
+            socialSecurity.value = "";
+
+            socialSecurity.disabled = true;
+
+            socialSecurity.required = false;
+
+
+            workExperienceField.style.display = "none";
+
+            workExperience.value = "";
+
+            workExperience.disabled = true;
+
+            workExperience.required = false;
+
+        }
+
+
+        // =================================================
+        // อาชีพอื่น
+        // =================================================
+
+        else {
+
+            socialSecurityField.style.display = "";
+
+            socialSecurity.disabled = false;
+
+            socialSecurity.required = true;
+
+
+            workExperienceField.style.display = "";
+
+            workExperience.disabled = false;
+
+            workExperience.required = false;
+
+        }
+
+    }
+
+
+    // =====================================================
+    // ทำงานตอนเปิดหน้า
+    // =====================================================
+
+    updateEmploymentFields();
+
+
+    // =====================================================
+    // ทำงานเมื่อเปลี่ยนสถานะ
+    // =====================================================
+
+    employmentStatus.addEventListener(
+        "change",
+        updateEmploymentFields
+    );
+
+
+    // =====================================================
+    // FORM SUBMIT
+    // =====================================================
+
+    const form =
+        document.getElementById("rights-form");
+
+
+    form.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+
+        // =================================================
+        // อ่านข้อมูล
+        // =================================================
+
+        const formData =
+            new FormData(form);
+
+
+        const data = {
+
+            age:
+                formData.get("age"),
+
+            province:
+                formData.get("province"),
+
+            nationality:
+                formData.get("nationality"),
+
+            employment_status:
+                formData.get("employment_status"),
+
+            social_security:
+                formData.get("social_security") || "",
+
+            work_experience:
+                formData.get("work_experience") || "",
+
+            personal_income:
+                formData.get("personal_income"),
+
+            family_income:
+                formData.get("family_income"),
+
+            father_job:
+                formData.get("father_job") || "",
+
+            mother_job:
+                formData.get("mother_job") || "",
+
+            family_members:
+                formData.get("family_members"),
+
+            family_comp:
+                formData.getAll("family_comp"),
+
+            special_status:
+                formData.getAll("special_status"),
+
+            needs:
+                formData.getAll("needs")
+
+        };
+
+
+        console.log(
+            "ข้อมูลที่จะส่ง:",
+            data
+        );
+
+
+        // =================================================
+        // ตรวจสัญชาติก่อนส่ง
+        // =================================================
+
+        if (!data.nationality) {
+
+            alert("กรุณาเลือกสัญชาติ");
+
+            return;
+
+        }
+
+
+        // =================================================
+        // ตรวจสถานะการทำงาน
+        // =================================================
+
+        if (!data.employment_status) {
+
+            alert("กรุณาเลือกสถานะการทำงาน");
+
+            return;
+
+        }
+
+
+        // =================================================
+        // ส่งไป Backend
+        // =================================================
+
+        try {
+
+            console.log(
+                "กำลังส่งข้อมูลไป Backend..."
+            );
+
+
+            const response =
+                await fetch(
+                    "http://127.0.0.1:5000/api/check-rights",
+                    {
+
+                        method: "POST",
+
+                        headers: {
+
+                            "Content-Type":
+                                "application/json",
+
+                            "Accept":
+                                "application/json"
+
+                        },
+
+                        body:
+                            JSON.stringify(data)
+
+                    }
+                );
+
+
+            console.log(
+                "HTTP Status:",
+                response.status
+            );
+
+
+            // =================================================
+            // อ่าน response เป็น text ก่อน
+            // เพื่อรองรับกรณี Backend ไม่ได้ส่ง JSON
+            // =================================================
+
+            const responseText =
+                await response.text();
+
+
+            console.log(
+                "Raw Backend Response:",
+                responseText
+            );
+
+
+            let result;
+
+
+            try {
+
+                result =
+                    JSON.parse(responseText);
+
+            }
+
+            catch (jsonError) {
+
+                console.error(
+                    "JSON Parse Error:",
+                    jsonError
+                );
+
+
+                alert(
+                    "Backend ตอบกลับมาไม่ใช่ JSON\n\n" +
+                    "HTTP Status: " +
+                    response.status +
+                    "\n\n" +
+                    responseText.substring(0, 500)
+                );
+
+                return;
+
+            }
+
+
+            console.log(
+                "ผลจาก Backend:",
+                result
+            );
+
+
+            // =================================================
+            // HTTP Error
+            // =================================================
+
+            if (!response.ok) {
+
+                alert(
+                    "Backend Error\n\n" +
+                    "HTTP Status: " +
+                    response.status +
+                    "\n\n" +
+                    (
+                        result.message ||
+                        "เกิดข้อผิดพลาดจาก Backend"
+                    )
+                );
+
+                return;
+
+            }
+
+
+            // =================================================
+            // Backend Error
+            // =================================================
+
+            if (!result.success) {
+
+                alert(
+                    result.message ||
+                    "ไม่สามารถตรวจสอบสิทธิได้"
+                );
+
+                return;
+
+            }
+
+
+            // =================================================
+// สำเร็จ
+// =================================================
+
+const total =
+    typeof result.total !== "undefined"
+        ? result.total
+        : (
+            Array.isArray(result.rights)
+                ? result.rights.length
+                : 0
+        );
+
+
+console.log(
+    "ตรวจสอบสำเร็จ"
+);
+
+console.log(
+    "พบสิทธิ:",
+    total,
+    "รายการ"
+);
+
+console.log(
+    "สิทธิที่พบ:",
+    result.rights
+);
+
+
+// =================================================
+// เก็บผลการตรวจสอบไว้ให้ 4.html
+// =================================================
+
+sessionStorage.setItem(
+    "welfareResult",
+    JSON.stringify(result)
+);
+
+
+// =================================================
+// ไปหน้า 4.html
+// =================================================
+
+window.location.href = "4.html";
+
+
+        }
+
+
+        catch (error) {
+
+            console.error(
+                "Connection Error:",
+                error
+            );
+
+
+            // =================================================
+            // แยกกรณี CORS / Backend ไม่ทำงาน
+            // =================================================
+
+            if (
+                error instanceof TypeError &&
+                error.message.includes("Failed to fetch")
+            ) {
+
+                alert(
+                    "ไม่สามารถเชื่อมต่อ Backend ได้\n\n" +
+                    "กรุณาตรวจสอบว่า app.py กำลังทำงานอยู่\n" +
+                    "http://127.0.0.1:5000\n\n" +
+                    "ถ้าเปิด http://127.0.0.1:5000/api/health แล้วขึ้น success:true\n" +
+                    "แสดงว่า Backend ทำงานแล้ว แต่อาจต้องตั้งค่า CORS ใน app.py"
+                );
+
+            }
+
+            else {
+
+                alert(
+                    "เกิดข้อผิดพลาดในการเชื่อมต่อ Backend\n\n" +
+                    error.message
+                );
+
+            }
+
+        }
+
+    });
+
+});
+
+</script>
+
+
+</body>
+
+</html>

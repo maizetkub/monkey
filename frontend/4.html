@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>SittiCheck - ผลตรวจสอบสิทธิ</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+        rel="stylesheet"
+    >
+
+    <script>
+
+        tailwind.config = {
+
+            theme: {
+
+                extend: {
+
+                    colors: {
+
+                        primary: "#021541",
+                        secondary: "#ba0a13",
+                        background: "#f9f9ff",
+                        surface: "#ffffff",
+                        outline: "#c5c6d0",
+                        muted: "#45464f",
+                        error: "#ba1a1a"
+
+                    },
+
+                    fontFamily: {
+
+                        thai: [
+                            "Be Vietnam Pro",
+                            "sans-serif"
+                        ]
+
+                    }
+
+                }
+
+            }
+
+        };
+
+    </script>
+
+    <style>
+
+        body {
+            font-family:
+                "Be Vietnam Pro",
+                sans-serif;
+        }
+
+        .material-symbols-outlined {
+
+            font-variation-settings:
+                "FILL" 0,
+                "wght" 400,
+                "GRAD" 0,
+                "opsz" 24;
+
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scrollbar {
+            scrollbar-width: none;
+        }
+
+    </style>
+
+</head>
+
+
+<body class="bg-background text-primary min-h-screen">
+
+
+<!-- =====================================================
+     HEADER
+====================================================== -->
+
+<header
+    class="
+        fixed
+        top-0
+        left-0
+        right-0
+        z-50
+        h-16
+        bg-primary
+        text-white
+        flex
+        items-center
+        justify-between
+        px-4
+        md:px-10
+    "
+>
+
+    <span class="material-symbols-outlined text-3xl">
+        account_balance
+    </span>
+
+
+    <h1 class="text-xl md:text-2xl font-bold">
+        SittiCheck
+    </h1>
+
+
+    <span class="material-symbols-outlined text-3xl">
+        account_circle
+    </span>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+====================================================== -->
+
+<main
+    class="
+        max-w-6xl
+        mx-auto
+        px-4
+        md:px-10
+        pt-24
+        pb-24
+    "
+>
+
+
+<!-- =====================================================
+     SUMMARY
+====================================================== -->
+
+<section
+    id="summarySection"
+    class="
+        bg-primary
+        text-white
+        rounded-xl
+        p-6
+        md:p-8
+        border-l-8
+        border-secondary
+        mb-6
+        shadow
+    "
+>
+
+    <div
+        class="
+            flex
+            flex-col
+            md:flex-row
+            md:items-center
+            md:justify-between
+            gap-5
+        "
+    >
+
+        <div>
+
+            <p class="text-sm opacity-80 mb-2">
+                ผลการตรวจสอบสิทธิ
+            </p>
+
+
+            <h2
+                class="
+                    text-2xl
+                    md:text-4xl
+                    font-bold
+                    mb-2
+                "
+            >
+
+                คุณมีสิทธิได้รับสวัสดิการ
+
+                <span id="resultCount">
+                    0
+                </span>
+
+                รายการ
+
+            </h2>
+
+
+            <p class="text-sm md:text-base opacity-90">
+
+                วิเคราะห์จาก SittiCheck 
+                และ AI
+
+            </p>
+
+        </div>
+
+
+        <div
+            id="aiStatus"
+            class="
+                bg-white
+                text-primary
+                rounded-full
+                px-5
+                py-3
+                text-sm
+                font-semibold
+            "
+        >
+
+            กำลังโหลดผลวิเคราะห์...
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     USER DATA SUMMARY
+====================================================== -->
+
+<section
+    id="userDataBox"
+    class="
+        bg-white
+        border
+        border-outline
+        rounded-xl
+        p-6
+        mb-6
+    "
+>
+
+    <h3 class="text-lg font-bold mb-4">
+
+        ข้อมูลที่ใช้วิเคราะห์
+
+    </h3>
+
+
+    <div
+        id="userDataContainer"
+        class="
+            grid
+            grid-cols-1
+            md:grid-cols-2
+            gap-3
+            text-sm
+        "
+    ></div>
+
+</section>
+
+
+
+<!-- =====================================================
+     AI SUMMARY
+====================================================== -->
+
+<section
+    id="aiSummaryBox"
+    class="
+        hidden
+        bg-white
+        border
+        border-blue-200
+        rounded-xl
+        p-6
+        mb-6
+    "
+>
+
+    <div
+        class="
+            flex
+            items-center
+            gap-2
+            mb-3
+            font-bold
+        "
+    >
+
+        <span class="material-symbols-outlined">
+            smart_toy
+        </span>
+
+        ผลวิเคราะห์จาก AI
+
+    </div>
+
+
+    <p
+        id="aiSummary"
+        class="
+            text-sm
+            text-muted
+            leading-7
+        "
+    ></p>
+
+</section>
+
+
+
+<!-- =====================================================
+     CATEGORY
+====================================================== -->
+
+<div
+    id="categoryContainer"
+    class="
+        flex
+        gap-2
+        overflow-x-auto
+        hide-scrollbar
+        mb-6
+    "
+></div>
+
+
+
+<!-- =====================================================
+     RESULTS
+====================================================== -->
+
+<div
+    id="resultsContainer"
+    class="
+        grid
+        grid-cols-1
+        md:grid-cols-2
+        lg:grid-cols-3
+        gap-5
+    "
+></div>
+
+
+
+<!-- =====================================================
+     NO RIGHTS
+====================================================== -->
+
+<section
+    id="noRights"
+    class="
+        hidden
+        bg-white
+        border
+        border-outline
+        rounded-xl
+        p-10
+        text-center
+    "
+>
+
+    <span
+        class="
+            material-symbols-outlined
+            text-6xl
+            text-secondary
+        "
+    >
+        info
+    </span>
+
+
+    <h3
+        class="
+            text-xl
+            font-bold
+            mt-4
+            mb-2
+        "
+    >
+
+        ไม่พบสิทธิที่ตรงกับข้อมูล
+
+    </h3>
+
+
+    <p
+        id="noRightsMessage"
+        class="text-sm text-muted"
+    >
+
+        ไม่พบสวัสดิการที่ตรงตามเงื่อนไข
+
+    </p>
+
+</section>
+
+
+
+<!-- =====================================================
+     ERROR
+====================================================== -->
+
+<section
+    id="errorContainer"
+    class="
+        hidden
+        bg-red-50
+        border
+        border-red-200
+        rounded-xl
+        p-8
+        text-center
+    "
+>
+
+    <span
+        class="
+            material-symbols-outlined
+            text-5xl
+            text-red-600
+        "
+    >
+        error
+    </span>
+
+
+    <h3
+        class="
+            text-xl
+            font-bold
+            text-red-700
+            mt-3
+            mb-2
+        "
+    >
+
+        เกิดข้อผิดพลาด
+
+    </h3>
+
+
+    <p
+        id="errorMessage"
+        class="text-sm text-red-600"
+    ></p>
+
+</section>
+
+
+
+<!-- =====================================================
+     FAMILY
+====================================================== -->
+
+<section
+    class="
+        mt-8
+        bg-white
+        border
+        border-outline
+        rounded-xl
+        p-6
+        flex
+        flex-col
+        md:flex-row
+        gap-4
+        items-center
+    "
+>
+
+    <div
+        class="
+            bg-blue-100
+            text-primary
+            rounded-full
+            p-3
+        "
+    >
+
+        <span class="material-symbols-outlined">
+            family_restroom
+        </span>
+
+    </div>
+
+
+    <div class="flex-1">
+
+        <h3 class="font-bold text-lg mb-1">
+
+            ต้องการตรวจสอบสิทธิของบุคคลในครอบครัว?
+
+        </h3>
+
+
+        <p class="text-sm text-muted">
+
+            เพิ่มข้อมูลสมาชิกครอบครัว
+            เพื่อใช้ตรวจสอบสิทธิแยกบุคคล
+
+        </p>
+
+    </div>
+
+
+    <button
+        class="
+            border
+            border-primary
+            text-primary
+            rounded-lg
+            px-5
+            py-2
+            font-semibold
+            hover:bg-primary
+            hover:text-white
+        "
+        onclick="history.back()"
+    >
+
+        กลับไปแก้ข้อมูล
+
+    </button>
+
+</section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+====================================================== -->
+
+<script>
+
+
+let allRights = [];
+
+let currentRights = [];
+
+let currentCategory = "ทั้งหมด";
+
+
+
+// =====================================================
+// ESCAPE HTML
+// =====================================================
+
+function escapeHtml(value) {
+
+    return String(value ?? "")
+
+        .replace(/&/g, "&amp;")
+
+        .replace(/</g, "&lt;")
+
+        .replace(/>/g, "&gt;")
+
+        .replace(/"/g, "&quot;")
+
+        .replace(/'/g, "&#039;");
+
+}
+
+
+
+// =====================================================
+// FORMAT VALUE
+// =====================================================
+
+function formatValue(value) {
+
+    if (
+        value === null ||
+        value === undefined ||
+        value === ""
+    ) {
+
+        return "-";
+
+    }
+
+
+    if (Array.isArray(value)) {
+
+        return value.length
+            ? value.join(", ")
+            : "-";
+
+    }
+
+
+    return value;
+
+}
+
+
+
+// =====================================================
+// แสดงข้อมูลที่ผู้ใช้กรอกจาก 3.html
+// =====================================================
+
+function renderUserData(data) {
+
+    const container =
+        document.getElementById(
+            "userDataContainer"
+        );
+
+
+    const fields = [
+
+        ["อายุ", data.age],
+
+        ["จังหวัด", data.province],
+
+        ["สัญชาติ", data.nationality],
+
+        ["สถานะการทำงาน", data.employment_status],
+
+        ["ผู้ประกันตน", data.social_security],
+
+        ["อายุการทำงาน", data.work_experience],
+
+        ["รายได้ส่วนตัว", data.personal_income],
+
+        ["รายได้ครัวเรือน", data.family_income],
+
+        ["อาชีพของบิดา", data.father_job],
+
+        ["อาชีพของมารดา", data.mother_job],
+
+        ["สมาชิกในครัวเรือน", data.family_members],
+
+        ["สมาชิกในครัวเรือนประกอบด้วย", data.family_comp],
+
+        ["สถานะเฉพาะ", data.special_status],
+
+        ["ความต้องการ", data.needs]
+
+    ];
+
+
+    container.innerHTML = fields.map(
+        ([label, value]) => {
+
+            return `
+
+                <div
+                    class="
+                        bg-gray-50
+                        border
+                        border-gray-200
+                        rounded-lg
+                        p-3
+                    "
+                >
+
+                    <div
+                        class="
+                            text-xs
+                            text-gray-500
+                            mb-1
+                        "
+                    >
+                        ${escapeHtml(label)}
+                    </div>
+
+                    <div class="font-semibold">
+
+                        ${escapeHtml(
+                            formatValue(value)
+                        )}
+
+                    </div>
+
+                </div>
+
+            `;
+
+        }
+    ).join("");
+
+}
+
+
+
+// =====================================================
+// CATEGORY
+// =====================================================
+
+function inferCategory(ruleKey) {
+
+    const key =
+        String(ruleKey || "")
+            .toLowerCase();
+
+
+    if (
+        key.includes("elderly") ||
+        key.includes("health") ||
+        key.includes("medical")
+    ) {
+
+        return "การรักษาพยาบาล";
+
+    }
+
+
+    if (
+        key.includes("education") ||
+        key.includes("student")
+    ) {
+
+        return "การศึกษา";
+
+    }
+
+
+    if (
+        key.includes("child") ||
+        key.includes("family") ||
+        key.includes("tax")
+    ) {
+
+        return "เด็ก/ครอบครัว";
+
+    }
+
+
+    if (
+        key.includes("unemploy") ||
+        key.includes("pension") ||
+        key.includes("money")
+    ) {
+
+        return "เงินช่วยเหลือ";
+
+    }
+
+
+    return "อื่น ๆ";
+
+}
+
+
+
+// =====================================================
+// BUILD CATEGORY
+// =====================================================
+
+function buildCategories() {
+
+    const container =
+        document.getElementById(
+            "categoryContainer"
+        );
+
+
+    const categories = [
+        "ทั้งหมด"
+    ];
+
+
+    allRights.forEach(
+        right => {
+
+            const category =
+                right.category ||
+                inferCategory(
+                    right.rule_key
+                );
+
+
+            if (
+                category &&
+                !categories.includes(category)
+            ) {
+
+                categories.push(category);
+
+            }
+
+        }
+    );
+
+
+    container.innerHTML =
+        categories.map(
+            category => {
+
+                const active =
+                    category === currentCategory;
+
+
+                return `
+
+                    <button
+
+                        onclick='filterCategory(
+                            ${JSON.stringify(category)}
+                        )'
+
+                        class="
+                            shrink-0
+                            px-4
+                            py-2
+                            rounded-full
+                            border
+                            font-semibold
+                            text-sm
+                            ${
+                                active
+                                ? "bg-primary text-white border-primary"
+                                : "bg-white text-primary border-outline"
+                            }
+                        "
+                    >
+
+                        ${escapeHtml(category)}
+
+                    </button>
+
+                `;
+
+            }
+        ).join("");
+
+}
+
+
+
+// =====================================================
+// FILTER
+// =====================================================
+
+function filterCategory(category) {
+
+    currentCategory =
+        category;
+
+
+    buildCategories();
+
+
+    if (
+        category === "ทั้งหมด"
+    ) {
+
+        renderRights(
+            allRights
+        );
+
+        return;
+
+    }
+
+
+    const filtered =
+        allRights.filter(
+            right => {
+
+                const current =
+                    right.category ||
+                    inferCategory(
+                        right.rule_key
+                    );
+
+
+                return current ===
+                    category;
+
+            }
+        );
+
+
+    renderRights(
+        filtered
+    );
+
+}
+
+
+
+// =====================================================
+// RENDER RIGHTS
+// =====================================================
+
+function renderRights(rights) {
+
+    const container =
+        document.getElementById(
+            "resultsContainer"
+        );
+
+
+    currentRights =
+        rights;
+
+
+    if (
+        !rights ||
+        rights.length === 0
+    ) {
+
+        container.innerHTML = `
+
+            <div
+                class="
+                    col-span-full
+                    bg-white
+                    border
+                    border-outline
+                    rounded-xl
+                    p-8
+                    text-center
+                "
+            >
+
+                ไม่พบสิทธิในหมวดนี้
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+        rights.map(
+            (welfare, index) => {
+
+
+                const source =
+                    welfare.source ||
+                    "SittiCheck ";
+
+
+                return `
+
+                    <article
+                        class="
+                            bg-white
+                            border
+                            border-outline
+                            rounded-xl
+                            p-6
+                            flex
+                            flex-col
+                            h-full
+                            shadow-sm
+                            hover:shadow-md
+                            transition
+                        "
+                    >
+
+
+                        <div
+                            class="
+                                flex
+                                items-start
+                                justify-between
+                                gap-3
+                                mb-4
+                            "
+                        >
+
+                            <div
+                                class="
+                                    flex
+                                    items-center
+                                    gap-2
+                                    text-primary
+                                "
+                            >
+
+                                <span
+                                    class="
+                                        material-symbols-outlined
+                                    "
+                                >
+                                    verified
+                                </span>
+
+
+                                <span
+                                    class="
+                                        text-sm
+                                        font-semibold
+                                    "
+                                >
+
+                                    AI วิเคราะห์ว่า
+                                    ตรงตามเงื่อนไข
+
+                                </span>
+
+                            </div>
+
+
+                            <span
+                                class="
+                                    bg-green-100
+                                    text-green-700
+                                    px-3
+                                    py-1
+                                    rounded-full
+                                    text-xs
+                                    font-semibold
+                                "
+                            >
+
+                                มีสิทธิ
+
+                            </span>
+
+                        </div>
+
+
+                        <h3
+                            class="
+                                text-xl
+                                font-bold
+                                mb-3
+                            "
+                        >
+
+                            ${escapeHtml(
+                                welfare.name ||
+                                "สวัสดิการ"
+                            )}
+
+                        </h3>
+
+
+                        <p
+                            class="
+                                text-sm
+                                text-muted
+                                mb-4
+                            "
+                        >
+
+                            ${escapeHtml(
+                                welfare.message ||
+                                "ตรงตามเงื่อนไขที่กำหนด"
+                            )}
+
+                        </p>
+
+
+                        <div
+                            class="
+                                bg-blue-50
+                                rounded-lg
+                                p-4
+                                mb-4
+                            "
+                        >
+
+                            <p
+                                class="
+                                    text-sm
+                                    font-bold
+                                    mb-1
+                                "
+                            >
+
+                                เหตุผลที่ได้รับสิทธิ
+
+                            </p>
+
+
+                            <p
+                                class="
+                                    text-sm
+                                    text-muted
+                                "
+                            >
+
+                                ${escapeHtml(
+                                    welfare.reason ||
+                                    "AI วิเคราะห์ว่าตรงตามเงื่อนไข"
+                                )}
+
+                            </p>
+
+                        </div>
+
+
+                        <div
+                            class="
+                                text-xs
+                                text-muted
+                                mb-5
+                            "
+                        >
+
+                            <div>
+
+                                กฎ:
+                                ${escapeHtml(
+                                    welfare.rule_key ||
+                                    "-"
+                                )}
+
+                            </div>
+
+
+                            <div>
+
+                                แหล่งตรวจสอบ:
+                                ${escapeHtml(
+                                    source
+                                )}
+
+                            </div>
+
+                        </div>
+
+
+                        <button
+
+                            onclick="
+                                showDetail(${index})
+                            "
+
+                            class="
+                                mt-auto
+                                w-full
+                                border
+                                border-primary
+                                text-primary
+                                rounded-lg
+                                py-2
+                                font-semibold
+                                hover:bg-primary
+                                hover:text-white
+                                transition
+                            "
+                        >
+
+                            ดูรายละเอียด
+
+                        </button>
+
+
+                    </article>
+
+                `;
+
+            }
+        ).join("");
+
+}
+
+
+
+// =====================================================
+// DETAIL
+// =====================================================
+
+function showDetail(index) {
+
+    const welfare =
+        currentRights[index];
+
+
+    if (!welfare) {
+        return;
+    }
+
+
+    const text =
+
+        `${welfare.name || "สวัสดิการ"}\n\n` +
+
+        `รายละเอียด:\n` +
+
+        `${welfare.message || "-"}\n\n` +
+
+        `เหตุผลจาก AI:\n` +
+
+        `${welfare.reason || "-"}\n\n` +
+
+        `กฎที่ใช้:\n` +
+
+        `${welfare.rule_key || "-"}\n\n` +
+
+        `แหล่งตรวจสอบ:\n` +
+
+        `${welfare.source || "SittiCheck "}`;
+
+
+    alert(text);
+
+}
+
+
+
+// =====================================================
+// NO RIGHTS
+// =====================================================
+
+function showNoRights(summary) {
+
+    document.getElementById(
+        "resultsContainer"
+    ).classList.add("hidden");
+
+
+    document.getElementById(
+        "categoryContainer"
+    ).innerHTML = "";
+
+
+    document.getElementById(
+        "noRights"
+    ).classList.remove("hidden");
+
+
+    document.getElementById(
+        "noRightsMessage"
+    ).textContent =
+
+        summary ||
+
+        "AI วิเคราะห์แล้วไม่พบสวัสดิการที่ตรงตาม SittiCheck ";
+
+}
+
+
+
+// =====================================================
+// ERROR
+// =====================================================
+
+function showError(message) {
+
+    document.getElementById(
+        "resultsContainer"
+    ).classList.add("hidden");
+
+
+    document.getElementById(
+        "categoryContainer"
+    ).innerHTML = "";
+
+
+    document.getElementById(
+        "noRights"
+    ).classList.add("hidden");
+
+
+    document.getElementById(
+        "errorContainer"
+    ).classList.remove("hidden");
+
+
+    document.getElementById(
+        "errorMessage"
+    ).textContent =
+
+        message ||
+
+        "ไม่สามารถโหลดผลตรวจสอบได้";
+
+
+    document.getElementById(
+        "aiStatus"
+    ).textContent =
+        "โหลดผลไม่ได้";
+
+}
+
+
+
+// =====================================================
+// LOAD RESULT FROM 3.HTML
+// =====================================================
+
+function loadResult() {
+
+    try {
+
+        console.log(
+            "กำลังอ่านผลจาก 3.html..."
+        );
+
+
+        const savedResult =
+            sessionStorage.getItem(
+                "welfareResult"
+            );
+
+
+        // ---------------------------------------------
+        // ไม่มีข้อมูล
+        // ---------------------------------------------
+
+        if (!savedResult) {
+
+            throw new Error(
+                "ไม่พบ welfareResult จาก 3.html"
+            );
+
+        }
+
+
+        // ---------------------------------------------
+        // แปลง JSON
+        // ---------------------------------------------
+
+        const result =
+            JSON.parse(
+                savedResult
+            );
+
+
+        console.log(
+            "RESULT FROM 3.HTML:",
+            result
+        );
+
+
+        // ---------------------------------------------
+        // ตรวจ success
+        // ---------------------------------------------
+
+        if (
+            result.success === false
+        ) {
+
+            throw new Error(
+                result.message ||
+                "Backend ตรวจสอบสิทธิไม่สำเร็จ"
+            );
+
+        }
+
+
+        // ---------------------------------------------
+        // ข้อมูลผู้ใช้
+        // ---------------------------------------------
+
+        const userData =
+            result.user_data ||
+            result.userData ||
+            result.input ||
+            null;
+
+
+        if (userData) {
+
+            renderUserData(
+                userData
+            );
+
+        } else {
+
+            document.getElementById(
+                "userDataBox"
+            ).classList.add(
+                "hidden"
+            );
+
+        }
+
+
+        // ---------------------------------------------
+        // RIGHTS
+        // ---------------------------------------------
+
+        allRights =
+            Array.isArray(
+                result.rights
+            )
+                ? result.rights
+                : [];
+
+
+        currentRights =
+            allRights;
+
+
+        // ---------------------------------------------
+        // COUNT
+        // ---------------------------------------------
+
+        const total =
+            typeof result.total !== "undefined"
+
+                ? result.total
+
+                : allRights.length;
+
+
+        document.getElementById(
+            "resultCount"
+        ).textContent =
+            total;
+
+
+        // ---------------------------------------------
+        // AI STATUS
+        // ---------------------------------------------
+
+        const aiStatus =
+            document.getElementById(
+                "aiStatus"
+            );
+
+
+        if (
+            result.ai_used === true
+        ) {
+
+            aiStatus.textContent =
+                "✓ SittiCheck  + AI";
+
+        }
+
+        else {
+
+            aiStatus.textContent =
+                "✓ SittiCheck ";
+
+        }
+
+
+        // ---------------------------------------------
+        // AI SUMMARY
+        // ---------------------------------------------
+
+        const aiSummary =
+            result.ai_summary ||
+            result.ai_analysis ||
+            result.analysis ||
+            "";
+
+
+        if (
+            aiSummary &&
+            String(aiSummary).trim()
+        ) {
+
+            document.getElementById(
+                "aiSummary"
+            ).textContent =
+                aiSummary;
+
+
+            document.getElementById(
+                "aiSummaryBox"
+            ).classList.remove(
+                "hidden"
+            );
+
+        }
+
+
+        // ---------------------------------------------
+        // ไม่มีสิทธิ
+        // ---------------------------------------------
+
+        if (
+            allRights.length === 0
+        ) {
+
+            showNoRights(
+                aiSummary
+            );
+
+            return;
+
+        }
+
+
+        // ---------------------------------------------
+        // มีสิทธิ
+        // ---------------------------------------------
+
+        document.getElementById(
+            "noRights"
+        ).classList.add(
+            "hidden"
+        );
+
+
+        document.getElementById(
+            "resultsContainer"
+        ).classList.remove(
+            "hidden"
+        );
+
+
+        buildCategories();
+
+
+        renderRights(
+            allRights
+        );
+
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "LOAD RESULT ERROR:",
+            error
+        );
+
+
+        showError(
+            error.message
+        );
+
+    }
+
+}
+
+
+
+// =====================================================
+// START
+// =====================================================
+
+document.addEventListener(
+    "DOMContentLoaded",
+    loadResult
+);
+
+
+</script>
+
+</body>
+
+</html>
